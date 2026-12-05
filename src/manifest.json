@@ -13,6 +13,12 @@
     "permissions": ["storage"],
     "content_scripts": [
         {
+            "matches": ["*://www.youtube.com/*"],
+            "js": ["mainWorld.js"],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
             "matches": ["*://*.youtube.com/*", "*://m.youtube.com/*"],
             "js": ["main.js"],
             "css": ["main.css"]
