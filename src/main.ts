@@ -82,9 +82,11 @@ class Extension {
                         ?.querySelector("#block")
                         ?.addEventListener("click", () => {
                             //動画の再生を停止する
-                            document.querySelectorAll("video").forEach((e) => {
-                                e.pause();
-                            });
+                            for (const video of document.querySelectorAll(
+                                "video",
+                            )) {
+                                video.pause();
+                            }
                             window.open(
                                 Extension.convertToVideoURL(location.href),
                             );
