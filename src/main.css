@@ -34,7 +34,7 @@
     en: Disable the display of loading spinners
     ja: ローディングスピナーの表示を無効化
 */
-ytd-continuation-item-renderer:not(:last-child):not(#comments *){
+ytd-continuation-item-renderer:not(:last-child):not(#comments *):not(ytd-comment-replies-renderer *){
     display: none;
 }
 
