@@ -31,14 +31,6 @@
 }
 
 /*
-    en: Disable the display of loading spinners
-    ja: ローディングスピナーの表示を無効化
-*/
-ytd-continuation-item-renderer:not(:last-child):not(#comments *):not(ytd-comment-replies-renderer *){
-    display: none;
-}
-
-/*
     en: "Open in new tab" button in short player
     ja: ショートプレーヤーでの"新しいタブで開く"ボタン
 */
