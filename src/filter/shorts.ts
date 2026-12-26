@@ -10,7 +10,7 @@ export function shortsFilter() {
     ];
 
     for (const i of shorts) {
-        if (i.href.indexOf("shorts") != -1) {
+        if (i.href.indexOf("shorts") !== -1) {
             let node = i.parentNode as HTMLElement;
             while (node) {
                 if (tags.includes(node.nodeName)) {

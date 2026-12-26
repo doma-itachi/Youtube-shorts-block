@@ -3,6 +3,7 @@ import { reelShelfFilter } from "./filter/reelShelf";
 import { richShelfFilter } from "./filter/richShelf";
 import { shortsFilter } from "./filter/shorts";
 import type { Config, IStorage } from "./types/config";
+import { OPEN_VIDEO_EVENT } from "./util/openVideo";
 import {
     logf,
     querySelectorAllPromise,
@@ -43,7 +44,7 @@ class Extension {
 
         const url = Extension.convertToVideoURL(location.href);
         if (url && config.enable) {
-            location.href = url;
+            Extension.openVideo(url, window.location.hostname.at(0) === "m");
         }
 
         logf("Youtube-shorts block activated.");
@@ -52,8 +53,8 @@ class Extension {
     private async onNavigateStart(destinationURL: string, mobile = false) {
         const videoURL = Extension.convertToVideoURL(destinationURL);
         if (videoURL && config.enable) {
-            history.back();
-            location.href = videoURL;
+            if (mobile) history.back();
+            Extension.openVideo(videoURL, mobile);
         } else if (videoURL && !mobile) {
             /* "新しいタブで開く"ボタンをDOMに注入 */
             const elements = await querySelectorAllPromise(
@@ -81,9 +82,11 @@ class Extension {
                         ?.querySelector("#block")
                         ?.addEventListener("click", () => {
                             //動画の再生を停止する
-                            document.querySelectorAll("video").forEach((e) => {
-                                e.pause();
-                            });
+                            for (const video of document.querySelectorAll(
+                                "video",
+                            )) {
+                                video.pause();
+                            }
                             window.open(
                                 Extension.convertToVideoURL(location.href),
                             );
@@ -158,6 +161,22 @@ class Extension {
         for (const filter of this.filterList) {
             await filter();
         }
+    }
+
+    /**
+     * Opens a video in the normal player. On desktop this asks `mainWorld.ts`
+     * for an in-page navigation, because for signed-in users YouTube now
+     * redirects a page load of `/watch?v=ID` back to `/shorts/ID`.
+     */
+    static openVideo(videoURL: string, mobile: boolean) {
+        const videoId = new URL(videoURL).searchParams.get("v");
+        if (mobile || !videoId) {
+            location.href = videoURL;
+            return;
+        }
+        document.dispatchEvent(
+            new CustomEvent(OPEN_VIDEO_EVENT, { detail: videoId }),
+        );
     }
 
     static convertToVideoURL(url: string): string | undefined {

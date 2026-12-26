@@ -92,7 +92,7 @@ window.onload = async () => {
         feedbackURL;
 
     // setting event
-    document.querySelectorAll(".settings_column>input").forEach((element) => {
+    for (const element of document.querySelectorAll(".settings_column>input")) {
         (element as HTMLInputElement).addEventListener("input", (e) => {
             const target = e.target as HTMLInputElement;
             if (target.id === "hideShortTabInput") {
@@ -101,7 +101,7 @@ window.onload = async () => {
                 chrome.storage.local.set({ isHideVideos: target.checked });
             }
         });
-    });
+    }
 };
 
 function setToggleAttribute(isOpen: boolean) {
@@ -142,7 +142,6 @@ function getBrowserBrand(): "Chromium" | "Firefox" {
         navigator.userAgentData.brands[0].brand === "Chromium"
     ) {
         return "Chromium";
-    } else {
-        return "Firefox";
     }
+    return "Firefox";
 }

@@ -58,6 +58,7 @@ export class Manifest{
 export const buildOptions: BuildOptions = {
     entryPoints: [
         path.join(srcDir, "main.ts"),
+        path.join(srcDir, "mainWorld.ts"),
         path.join(srcDir, "popup/index.ts")
     ],
     outdir: "dist",

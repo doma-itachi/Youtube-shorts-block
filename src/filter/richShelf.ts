@@ -1,7 +1,6 @@
 import { querySelectorAllPromise } from "../util/util";
 
 export async function richShelfFilter() {
-
     const selectors = [
         "ytd-rich-shelf-renderer:has(h2>yt-icon:not([hidden]))",
         "grid-shelf-view-model:has(ytm-shorts-lockup-view-model)",
