@@ -21,16 +21,16 @@ And hide "shorts" tab from the left menu. (optional)
 `Please reload the page once after installation`
 
 ## Building the extension
-With Node.js 22 installed, run these commands from the repository root.
+We recommend **npm or Bun** with Node.js 22. From the repository root, follow the row for your preferred package manager.
 
-```sh
-npm ci
-npm run build
-```
+| Package manager | Install dependencies | Build release ZIPs | Start development watcher |
+| --- | --- | --- | --- |
+| npm | `npm ci` | `npm run build` | `npm run dev` |
+| Bun | `bun install` | `bun run build` | `bun run dev` |
 
 The Firefox ZIP ends in `_fx.zip` (e.g. `Youtube-shorts_block_v156_fx.zip` for version 1.5.6). The Chrome ZIP has the same name without `_fx`. Both are written to the repository root.
 
-For development, run `npm run dev` after `npm ci` to watch for changes and rebuild in `dist/`.
+The development watcher writes files to `dist/`.
 
 ## Contribution
 1. Fork it ( https://github.com/doma-itachi/Youtube-shorts-block )
