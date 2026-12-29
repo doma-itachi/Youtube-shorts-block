@@ -20,6 +20,18 @@ Youtubeのショート動画を普通の動画として表示します。
 
 `インストール後、一度ページを再読み込みしてください`
 
+## ビルド方法
+Node.js 22 と、パッケージマネージャーとして **npm または Bun** を推奨します。リポジトリのルートで、どちらか一方の手順に沿って依存関係をインストールし、目的に応じてビルドまたは開発用の監視を開始します。
+
+| パッケージマネージャー | 依存関係のインストール | 配布用 ZIP の生成 | 開発用の監視開始 |
+| --- | --- | --- | --- |
+| npm | `npm ci` | `npm run build` | `npm run dev` |
+| Bun | `bun install` | `bun run build` | `bun run dev` |
+
+リポジトリのルートに Firefox 用と Chrome 用の ZIP が生成されます。Firefox 用は末尾が `_fx.zip`（1.5.6 の場合は `Youtube-shorts_block_v156_fx.zip`）で、Chrome 用はファイル名から `_fx` を除いたものです。
+
+開発用の監視中は `dist/` にファイルが出力されます。
+
 ## Contribution
 1. このリポジトリをフォーク ( https://github.com/doma-itachi/Youtube-shorts-block )
 2. 変更を加えてからコミット ( git commit -m "Add some feature" )
