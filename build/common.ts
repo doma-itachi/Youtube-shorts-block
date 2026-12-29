@@ -1,7 +1,6 @@
 import { BuildOptions } from "esbuild";
 import { readFileSync } from "fs";
 import fs from "fs-extra";
-import { writeFile } from "fs/promises";
 import path from "path";
 import archiver from "archiver";
 import { createWriteStream } from "fs";
@@ -67,15 +66,11 @@ export const buildOptions: BuildOptions = {
 
 export const manifest = new Manifest(path.join(srcDir, "manifest.json"));
 export async function copyManifest(){
-    await writeFile(
-        path.join(distDir, "manifest.json"),
-        JSON.stringify(manifest.getManifest(), null, "    "),
-        {encoding: "utf8"}
-    );
+    await writeManifestFile(manifest.getManifest());
 }
 
 export async function writeManifestFile(content: any){
-    await writeFile(
+    await fs.outputFile(
         path.join(distDir, "manifest.json"),
         JSON.stringify(content, null, "    "),
         {encoding: "utf8"}

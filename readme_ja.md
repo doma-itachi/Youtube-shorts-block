@@ -20,6 +20,18 @@ Youtubeのショート動画を普通の動画として表示します。
 
 `インストール後、一度ページを再読み込みしてください`
 
+## ビルド方法
+Node.js 22 を用意し、リポジトリのルートで次のコマンドを実行します。
+
+```sh
+npm ci
+npm run build
+```
+
+リポジトリのルートに Firefox 用と Chrome 用の ZIP が生成されます。Firefox 用は末尾が `_fx.zip`（1.5.6 の場合は `Youtube-shorts_block_v156_fx.zip`）で、Chrome 用はファイル名から `_fx` を除いたものです。
+
+開発時は `npm ci` のあとに `npm run dev` を実行すると、変更を監視して `dist/` に出力します。
+
 ## Contribution
 1. このリポジトリをフォーク ( https://github.com/doma-itachi/Youtube-shorts-block )
 2. 変更を加えてからコミット ( git commit -m "Add some feature" )
